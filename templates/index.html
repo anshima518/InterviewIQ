@@ -1,15 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InterviewIQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-    <h1>Welcome to InterviewIQ 🚀</h1>
+<!-- Background Layer -->
+<div class="bg">
+    <div class="circuit circuit-one">
+        <span class="trace trace-a"></span>
+        <span class="trace trace-b"></span>
+        <span class="trace trace-c"></span>
+        <span class="node node-a"></span>
+        <span class="node node-b"></span>
+        <span class="node node-c"></span>
+    </div>
 
-    <p>Your AI Interview Preparation Platform.</p>
+    <div class="circuit circuit-two">
+        <span class="trace trace-a"></span>
+        <span class="trace trace-b"></span>
+        <span class="trace trace-c"></span>
+        <span class="node node-a"></span>
+        <span class="node node-b"></span>
+        <span class="node node-c"></span>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">InterviewIQ</div>
+
+    <div class="menu">
+        <a href="#">Home</a>
+        <a href="#features">Features</a>
+        <a href="#">About</a>
+        <a href="#">Login</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="container">
+
+    <h1>InterviewIQ <span>AI</span></h1>
+
+    <p>AI-Powered Interview Preparation Platform</p>
+
+    <a class="btn" href="{{ url_for('resume_analyzer') }}">Start Practice -></a>
+
+    <!-- CARDS -->
+    <div class="card" id="features">
+
+        <a class="box feature-link" href="{{ url_for('resume_analyzer') }}">
+            <h3>Resume Analyzer</h3>
+            <p>Get AI feedback on your resume</p>
+        </a>
+
+        <div class="box">
+            <h3>Mock Interview</h3>
+            <p>Practice real interview questions</p>
+        </div>
+
+        <a class="box feature-link" href="{{ url_for('github_analyzer') }}">
+            <h3>GitHub Analyzer</h3>
+            <p>Analyze your GitHub profile like a recruiter</p>
+        </a>
+        
+
+        <div class="box speaking-box">
+            <div class="mic-icon">MIC</div>
+            <h3>Speaking Skills Judge</h3>
+            <p>Analyze clarity, confidence, pace, and fluency</p>
+        </div>
+
+    </div>
+
+    <!-- SPEAKING SKILLS PREVIEW -->
+    <div class="speaking-panel">
+        <div>
+            <span class="label">Speaking Score</span>
+            <strong>87%</strong>
+        </div>
+
+        <div class="voice-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="skill-metrics">
+            <span>Clarity</span>
+            <span>Confidence</span>
+            <span>Pace</span>
+            <span>Fluency</span>
+        </div>
+    </div>
+
+</div>
 
 </body>
 </html>

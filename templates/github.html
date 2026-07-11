@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>GitHub Analyzer | InterviewIQ</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="circuit circuit-one">
+        <span class="trace trace-a"></span>
+        <span class="trace trace-b"></span>
+        <span class="trace trace-c"></span>
+        <span class="node node-a"></span>
+        <span class="node node-b"></span>
+        <span class="node node-c"></span>
+    </div>
+
+    <div class="circuit circuit-two">
+        <span class="trace trace-a"></span>
+        <span class="trace trace-b"></span>
+        <span class="trace trace-c"></span>
+        <span class="node node-a"></span>
+        <span class="node node-b"></span>
+        <span class="node node-c"></span>
+    </div>
+</div>
+
+<div class="navbar">
+    <a class="logo" href="{{ url_for('home') }}">InterviewIQ</a>
+
+    <div class="menu">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('resume_analyzer') }}">Resume</a>
+        <a href="{{ url_for('github_analyzer') }}">GitHub</a>
+    </div>
+</div>
+
+<main class="analyzer-shell">
+
+<section class="analyzer-header">
+
+<p class="eyebrow">GitHub Analyzer</p>
+
+<h1>Improve your developer profile</h1>
+
+<p>
+Enter your GitHub username and receive recruiter-style feedback.
+</p>
+
+</section>
+
+<section class="analyzer-grid">
+
+<form method="POST" class="analyzer-form">
+
+<label>GitHub Username</label>
+
+<input
+type="text"
+name="username"
+placeholder="e.g. anshima518"
+value="{{ username }}">
+
+{% if error %}
+<p class="form-error">{{ error }}</p>
+{% endif %}
+
+<button class="btn">
+Analyze GitHub
+</button>
+
+</form>
+
+<div class="result-panel">
+
+{% if result %}
+
+<div class="score-ring">
+
+<span>{{ result.score }}%</span>
+
+<p>GitHub Score</p>
+
+</div>
+
+<div class="result-stats">
+
+<span>{{ result.public_repos }} Repositories</span>
+
+<span>{{ result.followers }} Followers</span>
+
+<span>{{ result.recent_count }} Active Repos</span>
+
+</div>
+
+<h2>Profile</h2>
+
+<p><strong>{{ result.name }}</strong></p>
+
+<p>{{ result.bio }}</p>
+
+<h2>Languages</h2>
+
+<div class="tag-list">
+
+{% for lang in result.languages %}
+
+<span>{{ lang }}</span>
+
+{% endfor %}
+
+</div>
+
+<h2>Score Breakdown</h2>
+
+<div class="score-breakdown">
+
+{% for item in result.breakdown %}
+
+<div>
+
+<span>{{ item.label }}</span>
+
+<strong>{{ item.score }}/{{ item.max }}</strong>
+
+<meter
+min="0"
+max="{{ item.max }}"
+value="{{ item.score }}">
+</meter>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<h2>Strengths</h2>
+
+<ul>
+
+{% for s in result.strengths %}
+
+<li>{{ s }}</li>
+
+{% endfor %}
+
+</ul>
+
+<h2>Suggestions</h2>
+
+<ul>
+
+{% for s in result.suggestions %}
+
+<li>{{ s }}</li>
+
+{% endfor %}
+
+</ul>
+
+<h2>Top Projects</h2>
+
+{% for repo in result.portfolio_repos %}
+
+<div class="repo-card">
+
+<h3>{{ repo.name }}</h3>
+
+<p>{{ repo.description }}</p>
+
+<p>
+
+<strong>{{ repo.language }}</strong>
+
+⭐ {{ repo.stars }}
+
+</p>
+
+<a href="{{ repo.url }}" target="_blank">
+
+Open Repository →
+
+</a>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty-result">
+
+<strong>
+
+GitHub analysis will appear here.
+
+</strong>
+
+<p>
+
+Enter a username to begin.
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+</main>
+
+</body>
+
+</html>
