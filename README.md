@@ -1,5 +1,4 @@
 # InterviewIQ
-# InterviewIQ 🎯
 
 **InterviewIQ** is an AI-powered interview preparation platform designed to help students and job seekers evaluate and improve their interview readiness. It combines **GitHub profile analysis, resume analysis, speaking-skill evaluation, and mock interview preparation** into a single platform.
 
